@@ -11,7 +11,7 @@ if (/[?&]filter=/.test(location.search)) location.replace("classic.html" + locat
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --accent:#f4f04a;
@@ -19,9 +19,9 @@ if (/[?&]filter=/.test(location.search)) location.replace("classic.html" + locat
   --ink-3:#5c5c5c;
   --glass:rgba(175,175,175,.22);
   --glass-2:rgba(210,210,210,.30);
-  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --serif:"Instrument Serif",Georgia,serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --mono:var(--sans);
   --ease:cubic-bezier(.22,1,.36,1);
   --ease-io:cubic-bezier(.65,0,.35,1);
   --frame:4px;
@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
 
 /* ---------- Framed stage ---------- */
-#stage{position:fixed;inset:var(--frame);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#121212 0%,#070707 55%,#030303 100%);isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:var(--frame);border-radius:20px;overflow:hidden;overflow:clip;background:radial-gradient(120% 90% at 50% 40%,#121212 0%,#070707 55%,#030303 100%);isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}
 #stage.dragging{cursor:grabbing}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:5}
 /* grain: static noise on its own layer, normal blending (cheap to composite) */
@@ -143,8 +143,8 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- Tornado overlay text ---------- */
 .headline{position:absolute;left:50%;top:50%;z-index:20;transform:translate3d(-50%,-50%,0);text-align:center;pointer-events:none;color:#ececec;text-shadow:0 4px 40px rgba(0,0,0,.6);will-change:transform,opacity}
-.headline h1{white-space:nowrap;font-size:clamp(24px,3.1vw,46px);font-weight:600;letter-spacing:-.06em;line-height:.95;text-transform:uppercase}
-.headline h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;font-size:1.08em;margin-right:.1em}
+.headline h1{white-space:nowrap;font-size:clamp(21px,3.2vw,54px);font-weight:600;letter-spacing:-.015em;word-spacing:.14em;line-height:1.08;text-transform:uppercase}
+.headline::before{content:"";position:absolute;inset:-90% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(5,5,5,.86),rgba(5,5,5,.62) 50%,transparent)}
 .headline .ln{display:block;overflow:hidden;padding:.04em .1em}
 .headline .ln > span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
 .headline.in .ln > span{transform:none}
@@ -155,7 +155,10 @@ a{color:inherit;text-decoration:none}
 .chip{display:flex;align-items:center;gap:10px;height:46px;padding:3px 16px 3px 3px;border-radius:7px;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);white-space:nowrap;opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .chip.in{opacity:1;transform:none}
 .chip .av{width:40px;height:40px;border-radius:5px;background:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px;color:#111;letter-spacing:-.05em}
-.chip .av.dk{background:#1d1d1d;color:#ddd}
+.chip .avs{display:flex;gap:3px}
+.chip .av{background:#fff;overflow:hidden}
+.chip .av img{width:100%;height:100%;object-fit:contain}
+.chip .av.p img{width:66%;height:66%}
 .chip b{display:block;font-size:13px;font-weight:600;letter-spacing:-.03em;color:#fff}
 .chip span{display:block;font-size:9px;font-weight:500;color:#8d8d8d;margin-top:2px}
 
@@ -334,12 +337,40 @@ a{color:inherit;text-decoration:none}
   .g-nav .pill{height:40px;padding:0 12px;font-size:12px;gap:7px}
   .chip{height:40px}
   .chip .av{width:34px;height:34px}
-  .chip-wrap:nth-child(3){display:none}
   .g-hint{top:auto;bottom:92px}
 }
 @media (prefers-reduced-motion:reduce){
   .grain,.tagline .star,.t-down::before,.t-down svg{animation:none}
 }
+
+/* ---------- type: Source Serif 4 for titles, Hanken Grotesk for everything else (no colours here) ---------- */
+.mono{text-transform:none;letter-spacing:0}
+.brand-word{font-weight:400;letter-spacing:-.01em}
+.dock > *,.dock .filter-btn,.filters button{letter-spacing:-.01em}
+.dock .search-btn kbd,.filter-btn .cnt{font-family:var(--sans);font-size:10.5px;text-transform:none}
+.filters button{font-family:var(--sans);font-size:12.5px;text-transform:none;font-weight:500}
+.filters.open{max-width:460px}
+.clock{font-size:12.5px !important}
+.hud .k{font-size:10.5px}.hud .v{font-size:12.5px}
+.g-hint,.t-hint p{font-size:12px;letter-spacing:0}
+.ld-status{font-size:13px;letter-spacing:0}
+.headline h1{font-family:var(--serif);font-weight:500;font-size:clamp(25px,3.9vw,66px);letter-spacing:-.005em;word-spacing:.06em;line-height:1.06}
+.chip b{letter-spacing:-.015em}.chip span{font-size:11px;margin-top:1px}
+.cursor .ring span{font-size:11.5px;letter-spacing:0;text-transform:none}
+.pal-x{font-size:11px}
+.pal-filters button{font-size:12.5px;letter-spacing:0;text-transform:none}
+.pal-item b{letter-spacing:-.01em}.pal-item span{font-size:12px;letter-spacing:0;text-transform:none;margin-top:1px}.pal-item i{font-size:12px}
+.pal-foot,.ct-foot .mono,.ct-f span{font-size:12px;letter-spacing:0;text-transform:none}
+.ct-title{font-family:var(--serif);font-size:20px}.ct-f input,.ct-f textarea{letter-spacing:0}
+#outro h2,#outro h2 em{font-family:var(--serif);font-style:normal;font-weight:500;text-transform:uppercase;letter-spacing:-.02em}
+.o-mail{letter-spacing:-.01em}.o-meta{font-size:12px}
+.c-intro,.c-panel p{font:400 15px/1.45 var(--sans);letter-spacing:0;max-width:400px}
+.c-meta,.c-foot .c-meta{font:400 13px/1.5 var(--sans);text-transform:none}
+.c-desc h1{font-family:var(--serif);font-size:clamp(28px,3vw,46px);line-height:1.05;letter-spacing:-.015em}
+.c-panel h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.01em;text-transform:none}
+.c-para p,.c-foot p{font-family:var(--serif);font-weight:400;line-height:1.22;letter-spacing:-.01em}
+.c-para p + p{font:400 18px/1.55 var(--sans);letter-spacing:0}
+@media (max-width:700px){.c-para p{font-size:25px}}
 </style>
 </head>
 <body>
@@ -361,12 +392,14 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="headline" id="headline">
-    <h1><span class="ln"><span>I design</span></span><span class="ln"><span><em>for</em>earth &amp; orbit.</span></span></h1>
+    <h1><span class="ln"><span>I design</span></span><span class="ln"><span>for Earth &amp; orbit</span></span></h1>
   </div>
   <div class="chips" id="chips">
-    <div class="chip-wrap" data-x="-.27" data-y="-.2" data-mx="-.08" data-my="-.27"><div class="chip"><div class="av">AG</div><div><b>Microsoft</b><span>Industrial Designer</span></div></div></div>
-    <div class="chip-wrap" data-x=".2" data-y=".17" data-mx=".08" data-my=".2"><div class="chip"><div class="av dk">U</div><div><b>Unilever</b><span>Product Designer · Rome</span></div></div></div>
-    <div class="chip-wrap" data-x=".14" data-y="-.29"><div class="chip"><div class="av dk">✳</div><div><b>SICSA · UH</b><span>M.S. Space Architecture</span></div></div></div>
+    <div class="chip-wrap" data-x="-0.29" data-y="-0.23" data-mx="-0.16" data-my="-0.31"><div class="chip"><div class="avs"><div class="av p"><img src="assets/projects-portfolio/logos/microsoft.svg" alt=""></div></div><div><b>Microsoft</b><span>Designer</span></div></div></div>
+    <div class="chip-wrap" data-x="0.25" data-y="0.19" data-mx="0.12" data-my="0.13"><div class="chip"><div class="avs"><div class="av p"><img src="assets/projects-portfolio/logos/unilever.svg" alt=""></div></div><div><b>Unilever</b><span>Product Designer · Rome</span></div></div></div>
+    <div class="chip-wrap" data-x="0.16" data-y="-0.31" data-mx="0.1" data-my="-0.21"><div class="chip"><div class="avs"><div class="av"><img src="assets/projects-portfolio/logos/uh.png" alt=""></div></div><div><b>SICSA · UH</b><span>M.S. Space Architecture</span></div></div></div>
+    <div class="chip-wrap" data-x="-0.27" data-y="0.17" data-mx="-0.06" data-my="0.21"><div class="chip"><div class="avs"><div class="av"><img src="assets/projects-portfolio/logos/sapienza.png" alt=""></div></div><div><b>Sapienza University of Rome</b><span>M.S. Product &amp; Service Design</span></div></div></div>
+    <div class="chip-wrap" data-x="0.33" data-y="-0.1" data-mx="-0.04" data-my="0.29"><div class="chip"><div class="avs"><div class="av"><img src="assets/projects-portfolio/logos/protoplanet.png" alt=""></div><div class="av"><img src="assets/projects-portfolio/logos/isro.png" alt=""></div></div><div><b>Protoplanet × ISRO</b><span>Designer</span></div></div></div>
   </div>
   <div class="t-hint" id="tHint">
     <button class="t-down" id="tDown" aria-label="Continue to projects"><svg viewBox="0 0 12 12"><path d="M6 1v10M2 7l4 4 4-4"/></svg></button>
@@ -693,14 +726,14 @@ function makeLabel(p, tw, sh){
   const g = c.getContext("2d"); g.scale(k, k);
   const padX = 16, base = sh - 15;
   g.textBaseline = "alphabetic";
-  g.font = "400 8.5px 'JetBrains Mono', ui-monospace, monospace";
+  g.font = "400 11px 'Hanken Grotesk', system-ui, sans-serif";
   g.fillStyle = "rgba(255,255,255,.72)"; g.textAlign = "right";
-  if ("letterSpacing" in g) g.letterSpacing = "0.6px";
-  if (tw >= 300) p.tags.slice().reverse().forEach((t, n) => g.fillText(t.toUpperCase(), tw - padX, base - n * 11));   // narrow cards: title only
-  if ("letterSpacing" in g) g.letterSpacing = "-0.6px";
+  if ("letterSpacing" in g) g.letterSpacing = "0px";
+  if (tw >= 300) p.tags.slice().reverse().forEach((t, n) => g.fillText(t, tw - padX, base - n * 14));   // narrow cards: title only
+  if ("letterSpacing" in g) g.letterSpacing = "-0.1px";
   g.textAlign = "left"; g.fillStyle = "#fff";
   let fs = clamp(tw * 0.027, 15, 21);
-  const setF = () => g.font = "500 " + fs + "px 'Inter Tight', system-ui, sans-serif";
+  const setF = () => g.font = "500 " + fs + "px 'Source Serif 4', Georgia, serif";
   setF();
   while (g.measureText(p.t).width > tw * 0.6 && fs > 12){ fs -= 1; setF(); }
   g.fillText(p.t, padX, base);
@@ -733,8 +766,7 @@ async function load(){
   try {
     await Promise.race([
       Promise.all([
-        document.fonts.load("500 40px 'Inter Tight'"), document.fonts.load("600 40px 'Inter Tight'"),
-        document.fonts.load("400 20px 'JetBrains Mono'"), document.fonts.load("italic 40px 'Instrument Serif'")
+        document.fonts.load("500 40px 'Source Serif 4'"), document.fonts.load("400 20px 'Hanken Grotesk'"), document.fonts.load("500 20px 'Hanken Grotesk'")
       ]),
       new Promise(r => setTimeout(r, 4000))
     ]);
@@ -796,9 +828,9 @@ function enter(direct){
   if (direct){ tor.progress = 1; tor.pTarget = 1; showGallery(true); }
   else {
     mode = "tornado"; setHash("#/moment");
-    tor.introStart = performance.now();
-    setTimeout(() => elHeadline.classList.add("in"), 350);
-    CHIPS.forEach((c, i) => setTimeout(() => c.firstElementChild.classList.add("in"), 1100 + i * 220));
+    tor.introStart = performance.now(); tor.autoAt = performance.now() + INTRO_MS;
+    setTimeout(() => elHeadline.classList.add("in"), 200);
+    CHIPS.forEach((c, i) => setTimeout(() => c.firstElementChild.classList.add("in"), 250 + i * 90));
   }
   logoLoop();
 }
@@ -831,7 +863,8 @@ function logoLoop(){
    TORNADO — a 3D helix of project cards
    ========================================================= */
 const TCOUNT = 60, PER_TURN = 8.5;
-const tor = { rot: 0, vel: 0, progress: 0, pTarget: 0, tilt: 0, tiltT: 0, intro: 0, introStart: 0, cards: [] };
+const tor = { rot: 0, vel: 0, progress: 0, pTarget: 0, tilt: 0, tiltT: 0, intro: 0, introStart: 0, autoAt: 0, cards: [] };
+const INTRO_MS = 1900;       // how long the opening screen stays before it scrolls on to the projects
 let cw, ch, R, spacing;
 function buildTornado(){
   for (let i = 0; i < TCOUNT; i++){
@@ -855,11 +888,16 @@ function sizeTornado(){
     c.u.uUvScale.value.set(cw / ch, 1);               // portrait crop of the square texture
   }
 }
+const holdIntro = () => { if (tor.autoAt) tor.autoAt = performance.now() + INTRO_MS; };   // visitor is interacting: wait
 function renderTornado(now, dt){
-  if (tor.introStart) tor.intro = reduced ? 1 : clamp((now - tor.introStart) / 2200, 0, 1);
+  if (tor.introStart) tor.intro = reduced ? 1 : clamp((now - tor.introStart) / 1500, 0, 1);
   const intro = easeOut(tor.intro);
   if (!drag.active || mode !== "tornado") tor.vel *= Math.pow(0.93, dt);
   tor.rot += ((reduced ? 0 : 0.0022) + tor.vel) * dt;
+  if (mode === "tornado" && tor.autoAt){
+    if (drag.active || pal.open || ctEl.classList.contains("open")) holdIntro();
+    else if (now > tor.autoAt) tor.pTarget = Math.min(1, tor.pTarget + dt * 0.03);      // short glide
+  }
   tor.progress = lerp(tor.progress, tor.pTarget, 1 - Math.pow(0.9, dt));
   tor.tilt = lerp(tor.tilt, tor.tiltT, 1 - Math.pow(0.94, dt));
   const pr = tor.progress;
@@ -1126,6 +1164,7 @@ function showTornado(){
     CHIPS.forEach((c, i) => setTimeout(() => c.firstElementChild.classList.add("in"), 900 + i * 200));
   }
   tor.progress = 1; tor.pTarget = 0;
+  tor.autoAt = performance.now() + INTRO_MS + 700;      // coming back here also moves on by itself
 }
 function glideTo(c, r){ gal.tx = c * CW; gal.ty = r * CH + colShift(c) * CH; }
 function locate(pid){
@@ -1323,6 +1362,7 @@ stage.addEventListener("wheel", e => {
   if (mode === "case") return;
   e.preventDefault();
   if (mode === "tornado"){
+    if (e.deltaY < 0) holdIntro();
     tor.pTarget = clamp(tor.pTarget + e.deltaY * 0.0011, 0, 1);
     tor.vel += e.deltaY * 0.000012;
   } else if (mode === "gallery"){
@@ -1608,7 +1648,7 @@ function frame(now){
   if (mode === "case" && caseSettled) return;
   if (!(mode === "outro" && outroSettled)) renderer.render(scene, camera);   // nothing to draw behind the contact screen
 }
-document.addEventListener("visibilitychange", () => { hidden = document.hidden; last = performance.now(); });
+document.addEventListener("visibilitychange", () => { hidden = document.hidden; last = performance.now(); if (!hidden) holdIntro(); });
 
 resize();
 requestAnimationFrame(frame);
