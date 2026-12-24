@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* old filter links (?filter=.web) still open the classic homepage */
 if (/[?&]filter=/.test(location.search)) location.replace("classic.html" + location.search + location.hash);</script>
-<title>Ankush Gaharwar — Product, UI/UX &amp; Space Architecture</title>
+<title>Ankush Gaharwar — Design Engineer</title>
 <meta name="description" content="Portfolio of Ankush Gaharwar: selected product, UI/UX and space architecture projects.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="favicon.png">
@@ -371,6 +371,46 @@ a{color:inherit;text-decoration:none}
 .c-para p,.c-foot p{font-family:var(--serif);font-weight:400;line-height:1.22;letter-spacing:-.01em}
 .c-para p + p{font:400 18px/1.55 var(--sans);letter-spacing:0}
 @media (max-width:700px){.c-para p{font-size:25px}}
+
+/* ---------- project pages: pictures fit at every screen size, never cropped ---------- */
+#case{padding-top:72px}
+.c-hero{height:auto;min-height:0}
+.c-cover{aspect-ratio:var(--r);align-self:start}
+.c-cover img{object-fit:contain}
+.c-desc{padding-top:22px}
+.c-intro{max-width:520px}
+.c-hero.land{grid-template-columns:64fr 36fr;grid-template-rows:auto minmax(0,1fr)}
+.c-hero.tall{grid-template-columns:min(56%,calc((100dvh - 88px) * var(--r))) minmax(0,1fr);grid-template-rows:minmax(0,3fr) minmax(0,2fr);height:min(calc(100dvh - 88px),calc((100vw - 8px) * .56 / var(--r)))}
+.c-hero.wide{grid-template-columns:64fr 36fr;grid-template-rows:auto auto}
+.c-hero.wide .c-cover{grid-column:1/-1;grid-row:auto}
+.c-hero.wide .c-desc{min-height:260px}
+.c-logo{min-height:0;padding:16px}
+.c-logo img{max-width:min(70%,300px);max-height:100%;min-height:0;height:auto}
+.c-hero.land .c-logo,.c-hero.tall .c-logo{position:relative}
+.c-hero.land .c-logo img,.c-hero.tall .c-logo img{position:absolute;inset:16px;margin:auto;max-width:calc(100% - 32px);max-height:min(300px,calc(100% - 32px))}
+.c-row.text-left{grid-template-columns:minmax(0,1fr) min(57%,calc(86dvh * var(--r)))}
+.c-row.text-left.stack{grid-template-columns:1fr}
+.c-row.text-left:not(.stack) figure{align-self:start}
+#case > .c-block{margin-left:auto;margin-right:auto}
+.c-just{display:flex;gap:4px;margin-top:4px;align-items:flex-start}
+.c-just .c-block{flex:var(--r) 1 0;min-width:0;margin:0}
+@media (max-width:1200px){.c-hero.land .c-logo{display:none}.c-hero.land{grid-template-rows:1fr}.c-hero.land .c-cover{grid-row:auto}}
+@media (max-width:900px){
+  #case{padding-top:66px}
+  .c-hero.land,.c-hero.tall,.c-hero.wide,.c-row.text-left{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .c-hero.tall{height:auto}
+  .c-cover{grid-row:auto;height:auto;width:100%}
+  .c-desc{padding:20px 16px 22px;gap:24px}
+  .c-hero .c-logo{display:none}
+  .c-hero.wide .c-desc{min-height:0}
+  .c-panel{min-height:0}
+}
+@media (max-width:700px){
+  .c-just{flex-direction:column;align-items:stretch}
+  .c-just .c-block{flex:none;width:100%}
+  #case > .c-block{max-width:none !important}
+  .c-embed{aspect-ratio:3/4}
+}
 </style>
 </head>
 <body>
@@ -835,7 +875,11 @@ function enter(direct){
   logoLoop();
 }
 /* Same rhythm as work/index.html: face GIF, "designer" in many languages and a city clock change together every 3 s */
-const DESIGNER_WORDS = ["डिज़ाइनर","Designer","Progettista","Designer","Diseñador","Designer","வடிவமைப்பாளர்","Designer","デザイナー","Designer","设计师","Designer","นักออกแบบ","Designer","дизайнер","Designer","дизайнер","Designer","ଡିଜାଇନର୍","Designer","डिज़ाइनर","Designer","Proiectant","Designer","डिज़ाइनर","Designer"];
+// [designer, engineer] per language. Order shown: designer, "Designer", engineer, "Engineer", then the next language
+const DESIGNER_WORDS = [
+  ["डिज़ाइनर","इंजीनियर"], ["Progettista","Ingegnere"], ["Diseñador","Ingeniero"], ["வடிவமைப்பாளர்","பொறியாளர்"], ["デザイナー","エンジニア"],
+  ["设计师","工程师"], ["นักออกแบบ","วิศวกร"], ["дизайнер","инженер"], ["ଡିଜାଇନର୍","ଇଞ୍ଜିନିୟର"], ["Proiectant","Inginer"]
+].flatMap(([d, e]) => [d, "Designer", e, "Engineer"]);
 const CITY_TIMES = [{ label: "New Delhi", timeZone: "Asia/Kolkata" }, { label: "Rome", timeZone: "Europe/Rome" }, { label: "Houston", timeZone: "America/Chicago" }];
 function cityTime(c){
   try { return c.label + " " + new Intl.DateTimeFormat("en-GB", { timeZone: c.timeZone, hour: "numeric", minute: "2-digit" }).format(new Date()); }
@@ -1191,15 +1235,34 @@ const slug = t => t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").
 const encSrc = s => s.split("/").map(encodeURIComponent).join("/");
 const CAT = { ux: "UI/UX design", product: "Product & 3D design", space: "Space architecture" };
 let caseObs = null, prevMode = "gallery";
+/* Pictures always keep their own shape: neighbours share a row at one height, big wide ones stand alone, small ones are not blown up */
+const picTag = f => '<img loading="lazy" src="' + encSrc(f[0]) + '" width="' + f[1] + '" height="' + f[2] + '" alt="">';
+function imageRows(list){
+  const rows = []; let cur = [], sum = 0;
+  const flush = () => { if (cur.length) rows.push(cur); cur = []; sum = 0; };
+  for (const f of list){
+    const r = f[1] / f[2];
+    if (r < 0.45 || r >= 2.4 || (r >= 1.6 && f[1] >= 1800)){ flush(); rows.push([f]); continue; }
+    cur.push(f); sum += r;
+    if (sum >= 2.5) flush();
+  }
+  const last = rows[rows.length - 1];
+  if (cur.length && sum < 1.5 && last && last.length > 1) last.push(...cur); else flush();
+  return rows.map(row => {
+    if (row.length > 1) return '<div class="c-just">' + row.map(f => '<figure class="c-block" style="--r:' + (f[1] / f[2]).toFixed(4) + '">' + picTag(f) + '</figure>').join("") + '</div>';
+    const f = row[0], r = f[1] / f[2], max = r < 0.45 ? 760 : r < 1.3 ? 860 : r > 3 ? 1000 : f[1] < 1200 ? 1000 : 0;
+    return '<figure class="c-block"' + (max ? ' style="max-width:' + max + 'px"' : "") + '>' + picTag(f) + '</figure>';
+  });
+}
 function caseHTML(p){
   const c = (window.CASES && window.CASES[p.href]) || { heads: [], context: "", paras: [], img: [], vid: [], embed: "" };
   const imgs = c.img.slice();
-  const coverImg = imgs.length ? imgs.shift()[0] : null;
+  const cover = imgs.length ? imgs.shift() : null, coverImg = cover && cover[0], cr = cover ? cover[1] / cover[2] : 1;
   const desc = c.paras[0] || "";
   const sub = c.heads[0] || p.tags[0];
   const intro = (c.context && c.context !== desc ? c.context + ". " : "") + (desc.length > 260 ? desc.slice(0, 250).replace(/\s+\S*$/, "") + "…" : desc);
   const meta = '<dl class="c-meta"><dt>Context</dt><dd>' + esc(p.tags[0]) + '</dd><dt>Field</dt><dd>' + esc(p.tags[1] || "") + '</dd><dt>Discipline</dt><dd>' + esc(CAT[p.cat]) + '</dd></dl>';
-  let h = '<div class="c-hero">'
+  let h = '<div class="c-hero ' + (cr >= 2.1 ? "wide" : cr < 1.2 ? "tall" : "land") + '" style="--r:' + cr.toFixed(4) + '">'
     + '<figure class="c-cover">' + (coverImg ? '<img src="' + encSrc(coverImg) + '" alt="">' : '<img src="' + p.img + '" alt="">') + '</figure>'
     + '<div class="c-desc"><p class="c-intro">' + esc(intro || p.tags.join(" · ")) + '</p>' + meta + '<h1>' + esc(p.t) + '<span>' + esc(sub) + '</span></h1></div>'
     + '<div class="c-logo"><img src="' + p.img + '" alt=""></div></div>';
@@ -1208,23 +1271,16 @@ function caseHTML(p){
   const paras = c.paras.slice(1);
   let hi = 0, pi = 0;
   if (imgs.length){
-    const f = imgs.shift();
-    h += '<div class="c-row text-left"><div class="c-block c-panel"><h2>' + esc(heads[hi++] || sub) + '</h2><p>' + esc(paras[pi++] || desc || p.tags.join(" · ")) + '</p></div><figure class="c-block"><img loading="lazy" src="' + encSrc(f[0]) + '" alt=""></figure></div>';
+    const f = imgs.shift(), r = f[1] / f[2];
+    h += '<div class="c-row text-left' + (r >= 2.1 ? " stack" : "") + '" style="--r:' + r.toFixed(4) + '"><div class="c-block c-panel"><h2>' + esc(heads[hi++] || sub) + '</h2><p>' + esc(paras[pi++] || desc || p.tags.join(" · ")) + '</p></div><figure class="c-block">' + picTag(f) + '</figure></div>';
   }
   if (c.embed) h += '<figure class="c-block"><iframe class="c-embed" loading="lazy" src="' + esc(c.embed) + '" allowfullscreen title="' + esc(p.t) + ' prototype"></iframe></figure>';
-  let n = 0;
-  while (imgs.length){
-    const a = imgs.shift();
-    const portrait = a[2] > a[1] * 1.05;
-    if (portrait && imgs.length && imgs[0][2] > imgs[0][1] * 1.05){
-      const b = imgs.shift();
-      h += '<div class="c-row"><figure class="c-block"><img loading="lazy" src="' + encSrc(a[0]) + '" alt=""></figure><figure class="c-block"><img loading="lazy" src="' + encSrc(b[0]) + '" alt=""></figure></div>';
-    } else h += '<figure class="c-block"><img loading="lazy" src="' + encSrc(a[0]) + '" alt=""></figure>';
-    n++;
-    if (n % 4 === 0 && (paras[pi] || heads[hi])){
+  imageRows(imgs).forEach((row, n) => {
+    h += row;
+    if ((n + 1) % 4 === 0 && (paras[pi] || heads[hi])){
       h += '<div class="c-para"><p>' + esc(heads[hi++] || "") + '</p>' + (paras[pi] ? '<p>' + esc(paras[pi++]) + '</p>' : "") + '</div>';
     }
-  }
+  });
   c.vid.forEach(v => { h += '<figure class="c-block"><video src="' + encSrc(v) + '" controls playsinline preload="metadata"></video></figure>'; });
   const rest = paras.slice(pi);
   if (rest.length) h += '<div class="c-para">' + rest.slice(0, 3).map(x => '<p>' + esc(x) + '</p>').join("") + '</div>';
