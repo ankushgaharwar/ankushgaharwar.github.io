@@ -1,0 +1,72 @@
+/* Lunar City Gateway — project page. The page goes down like the city does: surface, gateways, cavern. */
+.lc{position:relative;overflow:clip;margin-top:4px;background:#0b0b0d;color:#a9a9ae;border-radius:12px;font:400 16px/1.55 var(--sans)}
+.lc *{box-sizing:border-box}
+.lc p{margin:0}
+.lc h2{margin:0;font:500 clamp(30px,4.2vw,64px)/1.04 var(--serif);letter-spacing:-.02em;color:#fff;max-width:18ch;text-wrap:balance}
+.lc h3{margin:0;font:500 20px/1.2 var(--serif);color:#fff}
+.lc-depth{position:sticky;top:-52px;z-index:40;height:0;display:flex;justify-content:center;pointer-events:none}
+.lc-depth::before{content:"";position:absolute;left:0;right:0;top:-20px;height:78px;background:linear-gradient(#0b0b0d 82%,rgba(11,11,13,0));border-radius:12px 12px 0 0}
+.lc-depth span{position:relative;height:42px;padding:0 16px;display:inline-flex;align-items:center;gap:10px;border-radius:14px;background:#1b1b1e;color:#fff;font:500 15px/1 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.lc-depth i{width:8px;height:8px;border-radius:50%;background:#ff9933}
+.lc section{padding:clamp(72px,10vw,150px) clamp(16px,3vw,44px) 0}
+.lc section:last-child{padding-bottom:clamp(60px,8vw,110px)}
+.lc-head{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 48px;align-items:end;margin-bottom:clamp(28px,3.4vw,52px)}
+.lc-head p{max-width:56ch}
+.lc figure{margin:0;min-width:0}
+.lc .c-block{margin:0;background:#141417;border-radius:12px}
+.lc img{display:block;width:100%;height:auto}
+.lc-film{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.lc figcaption{padding:14px 16px 18px;font-size:14.5px;line-height:1.45;color:#a9a9ae}
+.lc figcaption b{display:block;font:500 18px/1.25 var(--serif);color:#fff;margin-bottom:3px}
+.lc-row{display:grid;gap:12px;margin-top:12px}
+.lc-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lc-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lc-crop{aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;background:#000}
+.lc-crop img{width:100%;height:100%;object-fit:contain}
+.lc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:clamp(48px,6vw,90px) 0 0}
+.lc-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.lc-stats dt{font-size:14.5px;line-height:1.4}
+.lc-stats dd{margin:0 0 8px;font:500 clamp(34px,5vw,76px)/1 var(--serif);letter-spacing:-.02em;color:#fff}
+/* phase switch + excavation stepper */
+.lc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.lc button{font:500 15px/1 var(--sans);color:#fff;background:#1f1f23;border:0;border-radius:12px;height:44px;padding:0 18px;cursor:pointer;transition:background-color .3s,color .3s}
+.lc button:hover{background:#2c2c31}
+.lc button[aria-pressed=true],.lc .lc-go{background:#ff9933;color:#111}
+.lc button:disabled{opacity:.35;cursor:default}
+.lc button:focus-visible,.lc input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lc-stack{position:relative;border-radius:12px;overflow:hidden;background:#141417}
+.lc-stack img{opacity:0;position:absolute;inset:0;transition:opacity .55s var(--ease)}
+.lc-stack img:first-child{position:relative}
+.lc-stack img.on{opacity:1}
+.lc-say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:start;padding:20px 0 0;min-height:112px}
+.lc-say p{max-width:64ch;color:#d3d3d6}
+.lc-say p b{display:block;font:500 24px/1.2 var(--serif);color:#fff;margin-bottom:4px}
+.lc-step{display:flex;gap:6px}
+.lc-range{width:100%;margin:18px 0 0;accent-color:#ff9933;cursor:pointer;height:24px}
+/* section drawing with labels */
+.lc-draw{position:relative}
+.lc-draw span{position:absolute;font:500 clamp(12px,1.05vw,16px)/1.25 var(--sans);color:#fff}
+.lc-draw small{display:block;font:400 .88em/1.35 var(--sans);color:#b9b9be}
+.lc-key{list-style:none;counter-reset:k;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px 22px;font-size:14.5px;line-height:1.4}
+.lc-key li{counter-increment:k;display:grid;grid-template-columns:26px 1fr;gap:10px}
+.lc-key li::before{content:counter(k);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#c79bdb;color:#17131a;font:600 13px/1 var(--sans)}
+.lc-end{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.lc-card{background:#141417;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.lc-card img{max-width:420px;margin:0 auto}
+.lc-card:last-child{justify-content:flex-start;gap:24px}
+.lc-card dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:10px 18px;font-size:14.5px;line-height:1.45}
+.lc-card dt{color:#85858b}.lc-card dd{margin:0;color:#d3d3d6}
+.lc-m{display:none}
+@media (max-width:1000px){.lc-key{grid-template-columns:repeat(2,1fr)}.lc-4{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-3{grid-template-columns:1fr}.lc-3 .lc-crop{aspect-ratio:16/9}}
+@media (max-width:700px){
+  .lc-depth{top:8px;justify-content:flex-end;padding-right:12px}.lc-depth::before{top:-74px;height:76px}.lc-depth span{height:34px;font-size:13px;padding:0 12px;border-radius:11px}
+  .lc-head,.lc-end{grid-template-columns:minmax(0,1fr)}
+  .lc-stats{grid-template-columns:1fr 1fr}
+  .lc-2.lc-one{grid-template-columns:1fr}
+  .lc-say{grid-template-columns:1fr;min-height:190px;align-content:start}
+  .lc-key{grid-template-columns:1fr;gap:12px}
+  .lc-wide{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}.lc-wide > *{width:900px;max-width:none}
+  .lc-draw span{font-size:13px}
+  .lc-m{display:block;font-size:13px;padding-top:8px}
+  .lc figcaption{padding:12px 12px 16px;font-size:13.5px}.lc figcaption b{font-size:16px}
+  .lc-card{padding:20px 16px}.lc-card dl{grid-template-columns:1fr;gap:2px}.lc-card dd{margin-bottom:10px}
+}
