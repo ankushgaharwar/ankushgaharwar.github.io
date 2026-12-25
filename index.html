@@ -307,7 +307,8 @@ a{color:inherit;text-decoration:none}
 .c-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px}
 .c-actions .pill{color:#fff;background:rgba(64,64,64,.75)}
 .c-embed{aspect-ratio:16/10;width:100%;border:0;display:block;background:#111}
-.c-lead{background:#000}.c-lead .c-embed{aspect-ratio:2/1;width:min(100%,calc((100dvh - 96px)*2));margin:0 auto;background:#000}
+.c-lead{background:#000}.c-lead .c-embed{aspect-ratio:var(--er,2);width:min(100%,calc((100dvh - 96px)*var(--er,2)));margin:0 auto;background:#000}
+.c-lead.scroll .c-embed{aspect-ratio:auto;width:100%;height:calc(100dvh - 150px)}
 @media (max-width:700px){
   .c-hero{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
   .c-cover{grid-row:auto;height:62dvh}
@@ -412,6 +413,7 @@ a{color:inherit;text-decoration:none}
   .c-just .c-block{flex:none;width:100%}
   #case > .c-block{max-width:none !important}
   .c-embed{aspect-ratio:3/4}
+  .c-lead.scroll .c-embed{height:68dvh}
 }
 </style>
 </head>
@@ -1267,7 +1269,7 @@ function caseHTML(p){
   const sub = c.heads[0] || p.tags[0];
   const intro = (c.context && c.context !== desc ? c.context + ". " : "") + (desc.length > 260 ? desc.slice(0, 250).replace(/\s+\S*$/, "") + "…" : desc);
   const meta = '<dl class="c-meta"><dt>Context</dt><dd>' + esc(p.tags[0]) + '</dd><dt>Field</dt><dd>' + esc(p.tags[1] || "") + '</dd><dt>Discipline</dt><dd>' + esc(CAT[p.cat]) + '</dd></dl>';
-  const player = c.embed ? '<figure class="c-block' + (c.embedFirst ? ' c-lead' : "") + '"><iframe class="c-embed"' + (c.embedFirst ? "" : ' loading="lazy"') + ' src="' + esc(c.embed) + '" allow="fullscreen" allowfullscreen title="' + esc(p.t) + ' prototype"></iframe></figure>' : "";
+  const player = c.embed ? '<figure class="c-block' + (c.embedFirst ? ' c-lead' + (c.embedFirst === "scroll" ? " scroll" : '" style="--er:' + (+c.embedFirst || 2)) : "") + '"><iframe class="c-embed"' + (c.embedFirst ? "" : ' loading="lazy"') + ' src="' + esc(c.embed) + '" allow="fullscreen" allowfullscreen title="' + esc(p.t) + ' prototype"></iframe></figure>' : "";
   let h = (c.embedFirst ? player : "") + '<div class="c-hero ' + (cr >= 2.1 ? "wide" : cr < 1.2 ? "tall" : "land") + '" style="--r:' + cr.toFixed(4) + '">'
     + '<figure class="c-cover">' + (coverImg ? '<img src="' + encSrc(coverImg) + '" alt="">' : '<img src="' + p.img + '" alt="">') + '</figure>'
     + '<div class="c-desc"><p class="c-intro">' + esc(intro || p.tags.join(" · ")) + '</p>' + meta + '<h1>' + esc(p.t) + '<span>' + esc(sub) + '</span></h1></div>'
